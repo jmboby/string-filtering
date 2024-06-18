@@ -10,18 +10,26 @@ input = '{"a":"b","e":{"f":"g"},"c":"d"}'
 }
 '''
 
-def find_second_curly_brace(s):
-    first_index = s.find('{')
-    if first_index == -1:
-        return -1  # Return -1 if there is no '{' in the string
-    
-    second_index = s.find('{', first_index + 1)
-    return second_index
+## The below doesn't quite work due to chars being repeated and it is not aware of indent levels, so it can't handle multiple nests
 
-# Example usage
-example_string = "This {is a} test string with {multiple} curly braces."
-index = find_second_curly_brace(input)
-print(f"The second '{{' is at index: {index}")
+newoutput = ""
+first_index = input.find('{')
+second_index = input.find('{', first_index +1)
+
+# # Loop through input string and add desired newlines and indents to the output var via concatenating
+for index, char in enumerate(input):
+  if index == first_index:
+    newoutput += char + "\n" + " " * 2
+  if char == ',':
+    newoutput += char + "\n" + " " * 2
+  if index == second_index:
+      newoutput += char + "\n" + " " * 4
+  if char == '}':
+    newoutput += "\n" + char
+  else:
+    newoutput += char
+   
+print(newoutput)
 
 
 # import re
@@ -36,17 +44,3 @@ print(f"The second '{{' is at index: {index}")
 # find_nested_curly_braces(input)
 
 # # Create new output var and initialise with empty string
-# newoutput = ""
-
-# # Loop through input string and add desired newlines and indents to the output var via concatenating
-# for x in input:
-#     if x == '{':
-#         newoutput += x + "\n" + " " * 2
-#     if x == ',':
-#         newoutput += x + "\n" + " " * 2
-#     if x == '}':
-#        newoutput += "\n" + x
-#     else:
-#       newoutput += x
-   
-# print(newoutput)
